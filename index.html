@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OILS — Open Innovation in Life Sciences</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Prototype: the OILS homepage as one continuous zoom from the city of Zurich down to a published open project, and back out to the network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   TOKENS — OILS brand colours (sampled from the current site)
+   ========================================================= */
+:root{
+  --night:#071A3A; --night-2:#0B2550; --night-3:#06152F;
+  --navy:#0B3D88; --sky:#97C0E8; --blue:#2468CB; --blue-mid:#4D8DCD;
+  --sage:#A1B790; --white:#FFFFFF; --soft:#C7D9EE; --grey:#7F9CC4;
+  --line:rgba(151,192,232,.24);
+  --f-head:"Inter Tight","Helvetica Neue",Arial,sans-serif;
+  --f-cond:"Oswald","Arial Narrow",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--white);font:400 18px/1.55 var(--f-head);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg,canvas{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:var(--white);color:var(--night);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 30px}
+.kicker{font:500 12px/1 var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--sky);display:flex;gap:9px;align-items:center}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky);box-shadow:0 0 10px var(--sky)}
+.tag{display:inline-block;font:500 11px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;background:var(--white);color:var(--navy);padding:4px 7px;vertical-align:middle}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;background:var(--sky);color:var(--night);font:500 14px/1 var(--f-head);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;transition:filter .15s}
+.pill:hover{filter:brightness(1.1)}
+.statement{font:800 clamp(34px,4.6vw,60px)/1.02 var(--f-head);letter-spacing:-.035em}
+.statement .dim{color:var(--grey)}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(7,26,58,.78);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{height:44px;width:auto;display:block}
+.brand-sub{font:400 10px/1.25 var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-left:1px solid var(--line);padding-left:10px}
+@media (max-width:820px){.brand-sub{display:none}.brand-mark{height:38px}}
+.main-nav{margin-left:auto}
+.main-nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+.main-nav a{display:block;padding:10px 12px;font:500 13px var(--f-head);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--soft);white-space:nowrap}
+.main-nav a:hover{color:var(--white);text-decoration:underline;text-underline-offset:6px}
+.site-header .pill{min-height:40px;padding:0 22px}
+.icon-btn{width:40px;height:40px;border:1.5px solid var(--white);background:rgba(7,26,58,.5);color:var(--white);cursor:pointer;display:grid;place-items:center;font-size:12px}
+
+/* =========================================================
+   INTRO — wordmark made of nodes + "place yourself"
+   ========================================================= */
+.intro{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,var(--navy) 0%,var(--night) 62%)}
+#word{position:absolute;inset:0;width:100%;height:100%}
+.intro-copy{position:relative;z-index:2;text-align:center;padding:0 24px 44px;pointer-events:none}
+.intro-copy>*{pointer-events:auto}
+.intro h1{font:800 clamp(30px,4.4vw,58px)/1.02 var(--f-head);letter-spacing:-.035em}
+.intro .ask{margin:22px auto 14px;font:500 17px var(--f-head);color:var(--soft)}
+.fields{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:860px;margin:0 auto}
+.field{min-height:40px;padding:0 14px;background:rgba(7,26,58,.55);color:var(--white);border:1.5px solid var(--line);font:400 15px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s}
+.field:hover{border-color:var(--white)}
+.field[aria-pressed="true"]{background:var(--white);color:var(--night);border-color:var(--white)}
+.scroll-cue{margin-top:22px;font:400 15px var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);min-height:1.6em}
+.scroll-cue b{color:var(--white);font-weight:500}
+
+/* =========================================================
+   STORY — one continuous zoom, five chapters
+   ========================================================= */
+.story{position:relative;height:620vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night-3)}
+.layer{position:absolute;inset:0;will-change:transform,opacity;transform-origin:50% 50%}
+.layer img{width:100%;height:100%;object-fit:cover}
+.layer.rings{background:radial-gradient(ellipse at 50% 50%,var(--navy),var(--night-3) 70%)}
+#rings{width:100%;height:100%}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(7,26,58,.55),rgba(7,26,58,0) 22%,rgba(7,26,58,0) 55%,rgba(7,26,58,.92))}
+/* light: hidden labels appear inside a soft, feathered pool of light (replaces the lens circle) */
+.lensmask{position:absolute;inset:0;pointer-events:none;
+  -webkit-mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,-999px) var(--my,-999px),#000 0%,#000 50%,transparent 100%);
+          mask-image:radial-gradient(circle var(--lr,300px) at var(--mx,-999px) var(--my,-999px),#000 0%,#000 50%,transparent 100%)}
+.ann{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity;opacity:0}
+.ann svg{display:none}
+.ann span{position:absolute;transform:translate(14px,-50%);font:400 16px/1 var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--white);white-space:nowrap;text-shadow:0 0 14px rgba(151,192,232,.9),0 0 4px rgba(7,26,58,.9)}
+.ann i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(151,192,232,.9)}
+.lens{position:absolute;left:var(--mx,-999px);top:var(--my,-999px);width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(151,192,232,.34) 0%,rgba(36,104,203,.14) 34%,rgba(7,26,58,0) 68%);animation:breathe 4s ease-in-out infinite}
+.lens::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(151,192,232,.9)}
+.lens b{position:absolute;left:50%;top:50%;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(151,192,232,.8);opacity:0;animation:spark 2.6s ease-out infinite}
+.lens b:nth-child(1){--dx:-60px;--dy:-80px}.lens b:nth-child(2){--dx:70px;--dy:-50px;animation-delay:.5s}.lens b:nth-child(3){--dx:-40px;--dy:70px;animation-delay:1s}
+.lens b:nth-child(4){--dx:90px;--dy:40px;animation-delay:1.5s}.lens b:nth-child(5){--dx:10px;--dy:-100px;animation-delay:2s}.lens b:nth-child(6){--dx:-95px;--dy:10px;animation-delay:.8s}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes spark{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.threads path{fill:none;stroke:rgba(235,244,255,.85);stroke-width:1.4;stroke-dasharray:4 6;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.stage.no-lens .lens,.stage.no-lens .lensmask,.stage.no-lens .threads{display:none}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:0 30px 46px;max-width:1320px;margin:0 auto;opacity:0;pointer-events:none}
+.caption .statement{max-width:17ch;margin:14px 0 12px}
+.caption p.sub{max-width:46ch;color:var(--soft)}
+.lens-hint{position:absolute;right:30px;bottom:46px;font:400 14px var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.ai-note{position:absolute;right:30px;bottom:16px;font-size:11px;letter-spacing:.06em;color:var(--grey)}
+/* record card (chapter 5 opening) */
+.record{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(440px,86vw);background:rgba(11,37,80,.92);border:1px solid var(--white);padding:26px 28px;opacity:0;pointer-events:none}
+.record h3{font:400 30px/1.05 var(--f-cond);text-transform:uppercase;margin:12px 0 10px}
+.record p{font-size:15px;color:var(--soft)}
+.record .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.record .chips span{font:500 10px var(--f-head);letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--grey);padding:5px 8px;color:var(--soft)}
+.ring-tip{position:absolute;right:30px;bottom:64px;text-align:right;font:400 16px var(--f-cond);letter-spacing:.1em;text-transform:uppercase;color:var(--white);opacity:0;transition:opacity .2s;pointer-events:none;max-width:min(420px,60vw)}
+.ring-tip b{display:block;font:400 44px/1 var(--f-cond);color:var(--sky)}
+/* your-node HUD */
+.hud{position:absolute;right:30px;top:86px;width:236px;background:rgba(7,26,58,.72);border:1px solid var(--line);padding:14px 16px 12px;backdrop-filter:blur(6px)}
+.hud h3{font:500 11px var(--f-head);letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+.hud .me{font:400 20px/1.1 var(--f-cond);text-transform:uppercase;margin-top:6px}
+.hud svg{width:100%;height:118px;margin-top:4px}
+.hud .met{font-size:13px;color:var(--soft);min-height:2.6em}
+.hud a{font-size:12px;color:var(--sky)}
+/* chapter dots */
+.dots{position:absolute;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.dots button{width:28px;height:28px;background:none;border:0;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--white);transition:all .2s}
+.dots button[aria-current="true"]::before{background:var(--sky);border-color:var(--sky);box-shadow:0 0 12px var(--sky);width:12px;height:12px}
+
+/* =========================================================
+   FINALE + INNER PAGES
+   ========================================================= */
+.finale{padding:140px 0 120px;background:radial-gradient(ellipse at 78% 40%,var(--navy),var(--night) 60%)}
+.finale-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:60px;align-items:center}
+.finale h2{font:300 clamp(60px,9vw,128px)/.92 var(--f-cond);text-transform:uppercase}
+.finale .lead{font-size:20px;color:var(--soft);max-width:40ch;margin:22px 0 28px}
+.join{display:grid;gap:14px;max-width:460px}
+.join label{display:block;font:500 11px var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+.join input,.join select{width:100%;min-height:50px;background:rgba(7,26,58,.6);border:1.5px solid var(--white);color:var(--white);padding:0 14px;border-radius:0}
+.join fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.join legend{font:500 11px var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:8px;padding:0}
+.join .opt{position:relative}
+.join .opt input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
+.join .opt span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);font:400 15px var(--f-cond);letter-spacing:.08em;text-transform:uppercase}
+.join .opt input:checked+span{background:var(--white);color:var(--night);border-color:var(--white)}
+.join .opt input:focus-visible+span{outline:3px solid var(--sky);outline-offset:3px}
+.join-msg{min-height:1.6em;color:var(--sage);font-size:16px}
+.ringmark{width:100%;max-width:460px;margin:0 auto}
+.ringmark .you{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.ringmark.joined .you{animation:none}
+@keyframes pulse{50%{transform:scale(1.9);opacity:.45}}
+.more{padding:110px 0 120px}
+.rows{margin-top:44px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:240px 1fr auto;gap:30px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row h3{font:800 28px/1.05 var(--f-head);letter-spacing:-.03em}
+.row p{color:var(--soft);font-size:17px}
+.row .go{font:400 15px var(--f-cond);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.row:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+footer{border-top:1px solid var(--line);padding:44px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* =========================================================
+   RESPONSIVE / INPUT / MOTION
+   ========================================================= */
+@media (hover:none){
+  /* touch: the lens rests in the middle of the frame and the scene travels underneath it */
+  .stage{--lr:220px}
+  .lens{width:380px;height:380px;margin:-190px 0 0 -190px}
+  .lens-hint{display:none}
+}
+@media (max-width:980px){ .main-nav{display:none} .site-header .pill{margin-left:auto} }
+@media (max-width:820px){
+  .wrap{padding:0 18px}
+  .hud{right:12px;top:76px;width:168px;padding:10px 12px}
+  .hud svg{height:84px}.hud .me{font-size:16px}.hud .met{font-size:12px}
+  .dots{left:6px}
+  .ring-tip{right:auto;bottom:auto;left:40px;top:84px;text-align:left;max-width:150px;font-size:12px}
+  .ring-tip b{font-size:30px}
+  .caption{padding:0 18px 54px 40px}
+  .ai-note{right:18px;left:18px;text-align:right}
+  .ann span{font-size:12px}
+  .finale-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr auto}.row p{grid-column:1/-1;grid-row:2}
+  .intro-copy{padding-bottom:30px}
+  .field{min-height:38px;font-size:13px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="OILS — Open Innovation in Life Sciences, home">
+      <img class="brand-mark" src="assets/oils-wordmark.svg" alt="" width="84" height="50">
+      <span class="brand-sub">Open Innovation<br>in Life Sciences</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#more">About</a></li><li><a href="#more">Programmes</a></li><li><a href="#more">Events</a></li>
+        <li><a href="#more">Projects</a></li><li><a href="#more">Community</a></li>
+      </ul>
+    </nav>
+    <a class="pill" href="#join">Join</a>
+    <button class="icon-btn" id="pause" aria-pressed="false" aria-label="Pause motion">❚❚</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ INTRO ============ -->
+<section class="intro" id="top" aria-labelledby="intro-title">
+  <canvas id="word" aria-hidden="true"></canvas>
+  <div class="intro-copy">
+    <h1 id="intro-title"><span class="sr-only">OILS — Open Innovation in Life Sciences. </span>Open science happens between people.</h1>
+    <p class="ask" id="ask">First, place yourself in the network. What is your world?</p>
+    <div class="fields" id="fields" role="group" aria-labelledby="ask"></div>
+    <p class="scroll-cue" id="cue" aria-live="polite">or just scroll ↓</p>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story" id="story" aria-label="How an open project happens, in five steps">
+  <div class="stage" id="stage">
+    <!-- AI-generated illustrations (Higgsfield). Replace each with real OILS photography. -->
+    <div class="layer rings" data-i="4"><canvas id="rings" role="img" aria-label="The OILS network drawn as growth rings, one ring per year"></canvas></div>
+    <div class="layer" data-i="3"><img src="img/ch4.jpg" alt="A pen sketch of a network next to a small open-hardware prototype with glowing LEDs"></div>
+    <div class="layer" data-i="2"><img src="img/ch3.jpg" alt="Two people's hands drawing a diagram together on one sheet of paper"></div>
+    <div class="layer" data-i="1"><img src="img/ch2.jpg" alt="A university hall at night, full of people talking in small groups around posters"></div>
+    <div class="layer" data-i="0"><img src="img/ch1.jpg" alt="Zurich seen from above at night, lights along the lake and the river"></div>
+    <div class="shade"></div>
+
+    <div class="lensmask" aria-hidden="true" id="lensmask"></div>
+    <div class="lens" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <svg class="threads" id="threads" aria-hidden="true"></svg>
+
+    <div class="record" id="record">
+      <p class="kicker">Open Project Record</p>
+      <h3>[Project title]</h3>
+      <p>Published openly after the hackathon: what the team built, how, and how to reuse it. <span class="tag">Placeholder</span></p>
+      <div class="chips"><span>DOI 10.5281/zenodo.[xxxx]</span><span>GitHub</span><span>CC BY 4.0</span></div>
+    </div>
+    <p class="ring-tip" id="ring-tip"></p>
+
+    <div class="caption" data-i="0"><p class="kicker">01 / 05 — The city</p><h2 class="statement">Zurich, 21:40. <span class="dim">A lot of researchers, a few tram stops apart.</span></h2><p class="sub">Most of them will never meet.</p></div>
+    <div class="caption" data-i="1"><p class="kicker">02 / 05 — The room</p><h2 class="statement">One evening, <span class="dim">some of them end up in the same hall.</span></h2><p class="sub">A conference, a hackathon, a public discussion. The format matters less than who is standing next to whom.</p></div>
+    <div class="caption" data-i="2"><p class="kicker">03 / 05 — The table</p><h2 class="statement">Two fields, <span class="dim">one sheet of paper.</span></h2><p class="sub">Neither of them could have drawn it alone.</p></div>
+    <div class="caption" data-i="3"><p class="kicker">04 / 05 — The idea</p><h2 class="statement">By Sunday there is a sketch, <span class="dim">a prototype and a name.</span></h2><p class="sub">Rough, working — and already shared.</p></div>
+    <div class="caption" data-i="4"><p class="kicker">05 / 05 — The record</p><h2 class="statement">It is published openly. <span class="dim">And it does not stay alone.</span></h2><p class="sub">Every project links to the people, events and ideas around it. Each year of OILS adds a ring. Hover or tap a ring to read it. <span class="tag">Sample data</span></p></div>
+
+    <p class="lens-hint" id="lens-hint" aria-hidden="true">Move the light — see who is who</p>
+    <p class="ai-note" id="ai-note">AI-generated illustration — to be replaced with OILS event photography</p>
+
+    <aside class="hud" aria-live="polite">
+      <h3>Your node</h3>
+      <p class="me" id="hud-me">Curious visitor</p>
+      <svg id="hud-svg" viewBox="0 0 200 110" aria-hidden="true"></svg>
+      <p class="met" id="hud-met">No connections yet. Keep scrolling.</p>
+    </aside>
+
+    <nav class="dots" id="dots" aria-label="Chapters"></nav>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="finale" id="join" aria-labelledby="fin-title">
+  <div class="wrap finale-grid">
+    <div>
+      <p class="kicker">The next ring is being drawn</p>
+      <h2 id="fin-title" style="margin-top:18px">Your node is missing.</h2>
+      <p class="lead" id="fin-lead">You met five worlds on the way down. In the real network, they have names. Add yourself to the next ring.</p>
+      <form class="join" id="join-form" novalidate>
+        <div><label for="j-name">Name</label><input id="j-name" autocomplete="name" required></div>
+        <div><label for="j-mail">Email</label><input id="j-mail" type="email" autocomplete="email" placeholder="you@institution.ch" required></div>
+        <div><label for="j-field">Your world</label><select id="j-field"></select></div>
+        <fieldset><legend>I would like to</legend>
+          <label class="opt"><input type="radio" name="how" value="join" checked><span>Join the community</span></label>
+          <label class="opt"><input type="radio" name="how" value="challenge"><span>Bring a challenge</span></label>
+          <label class="opt"><input type="radio" name="how" value="partner"><span>Become a partner</span></label>
+        </fieldset>
+        <div><button class="pill" type="submit">Add my node</button></div>
+        <p class="join-msg" id="join-msg" role="status"></p>
+      </form>
+    </div>
+    <svg class="ringmark" id="ringmark" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="none" stroke="#97C0E8" stroke-opacity=".35"><circle cx="200" cy="200" r="50"/><circle cx="200" cy="200" r="88"/><circle cx="200" cy="200" r="126"/><circle cx="200" cy="200" r="158"/></g>
+      <circle cx="200" cy="200" r="188" fill="none" stroke="#fff" stroke-dasharray="3 8" id="next-ring"/>
+      <g fill="#97C0E8"><circle cx="200" cy="200" r="9" fill="#fff"/><circle cx="246" cy="180" r="4"/><circle cx="168" cy="162" r="4"/><circle cx="190" cy="287" r="4"/><circle cx="118" cy="232" r="4"/><circle cx="300" cy="262" r="4"/><circle cx="262" cy="98" r="4"/><circle cx="92" cy="130" r="4" fill="#A1B790"/><circle cx="330" cy="150" r="4"/><circle cx="140" cy="340" r="4" fill="#A1B790"/><circle cx="58" cy="262" r="4"/><circle cx="292" cy="336" r="4"/></g>
+      <line x1="344" y1="79" x2="262" y2="98" stroke="#fff" stroke-opacity=".5" stroke-dasharray="2 5" id="you-link"/>
+      <circle class="you" cx="344" cy="79" r="8" fill="#fff"/>
+      <text x="358" y="70" fill="#fff" font-family="Oswald,sans-serif" font-size="15" letter-spacing="1.5" id="you-label">YOU?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ INNER PAGES ============ -->
+<section class="more" id="more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 class="statement" id="more-title">Everything else <span class="dim">lives one click away.</span></h2>
+    <div class="rows">
+      <a class="row" href="#more"><h3>Programmes</h3><p>OILS Conference · OpSciHack · Public discussions · Workshops and courses · Early-Career Researcher Community</p><span class="go">Open →</span></a>
+      <a class="row" href="#more"><h3>Events</h3><p>What is coming up, and an archive that files itself.</p><span class="go">Open →</span></a>
+      <a class="row" href="#more"><h3>Projects</h3><p>The Open Challenge Wall and every Open Project Record, with DOIs.</p><span class="go">Open →</span></a>
+      <a class="row" href="#more"><h3>Community</h3><p>The ecosystem map, field notes and the people behind them.</p><span class="go">Open →</span></a>
+      <a class="row" href="#more"><h3>About</h3><p>Our story, the team, the advisory board and the partners who make it possible.</p><span class="go">Open →</span></a>
+      <a class="row" href="#more"><h3>Support OILS</h3><p>A donation keeps our events free and early-career-led.</p><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Open Innovation in Life Sciences · Life Science Zurich, Winterthurerstrasse 190, CH-8057 Zürich · open@lifescience.uzh.ch</span><span>© <span id="year"></span> OILS · Prototype — not the live site</span></div></footer>
+
+<script>
+/* =========================================================
+   SHARED STATE
+   ========================================================= */
+const LOGO = {"w":1735,"h":1037,"hole":[0.2263,0.5555,0.081],"paths":["M10420 10280 c0 -5 -22 -10 -50 -10 -27 0 -50 -4 -50 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -7 -10 -16 -10 -9 0 -29 -13 -44 -30 -15 -16 -33 -30 -39 -30 -16 0 -161 -147 -161 -163 0 -7 -9 -19 -20 -27 -11 -8 -20 -22 -20 -32 0 -10 -4 -18 -10 -18 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -6 0 -10 -27 -10 -60 0 -33 -4 -60 -10 -60 -7 0 -10 -1137 -10 -3390 0 -2253 -3 -3390 -10 -3390 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -7 -10 -15 0 -20 -85 -105 -105 -105 -8 0 -15 -4 -15 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -9 -10 -20 -10 -11 0 -20 5 -20 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -7 10 -15 10 -20 0 -125 105 -125 125 0 8 -4 15 -10 15 -5 0 -10 23 -10 50 0 28 -4 50 -10 50 -7 0 -10 697 -10 2070 0 1373 -3 2070 -10 2070 -5 0 -10 18 -10 40 0 22 -4 40 -10 40 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 21 -20 28 0 7 -18 31 -40 52 -22 21 -40 46 -40 54 0 9 -7 16 -16 16 -8 0 -33 18 -54 40 -21 22 -45 40 -52 40 -7 0 -20 9 -28 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -57 10 -150 10 -93 0 -150 -4 -150 -10 0 -5 -22 -10 -50 -10 -27 0 -50 -4 -50 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -21 -20 -28 -20 -8 0 -27 -13 -42 -30 -15 -16 -33 -30 -39 -30 -6 0 -32 -20 -56 -45 -25 -24 -45 -50 -45 -56 0 -6 -13 -24 -30 -39 -16 -15 -30 -35 -30 -44 0 -9 -4 -16 -10 -16 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -6 0 -10 -37 -10 -90 0 -53 -4 -90 -10 -90 -7 0 -10 -457 -10 -1350 0 -893 3 -1350 10 -1350 6 0 10 -27 10 -60 0 -33 -4 -60 -10 -60 -6 0 -10 -46 -10 -118 0 -106 -2 -119 -20 -132 -11 -8 -20 -22 -20 -32 0 -11 -7 -18 -20 -18 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -6 -27 -10 -60 -10 -33 0 -60 4 -60 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -7 10 -16 10 -20 0 -44 24 -44 44 0 9 -4 16 -10 16 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -6 0 -10 30 -10 70 0 40 4 70 10 70 6 0 10 30 10 70 0 40 4 70 10 70 6 0 10 37 10 90 0 53 4 90 10 90 6 0 10 63 10 170 0 107 4 170 10 170 6 0 10 33 10 80 0 47 -4 80 -10 80 -6 0 -10 60 -10 160 0 100 -4 160 -10 160 -6 0 -10 33 -10 80 0 47 -4 80 -10 80 -5 0 -10 23 -10 50 0 28 -4 50 -10 50 -6 0 -10 27 -10 60 0 33 -4 60 -10 60 -5 0 -10 18 -10 40 0 22 -4 40 -10 40 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 18 -10 40 0 22 -4 40 -10 40 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 7 -10 16 0 9 -13 29 -30 44 -16 15 -30 34 -30 42 0 7 -9 20 -20 28 -11 8 -20 20 -20 28 0 7 -22 35 -50 62 -27 27 -50 54 -50 59 0 15 -307 321 -321 321 -6 0 -28 18 -49 40 -21 22 -44 40 -50 40 -7 0 -25 14 -40 30 -15 17 -34 30 -42 30 -7 0 -20 9 -28 20 -8 11 -21 20 -30 20 -9 0 -22 9 -30 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -27 10 -60 10 -33 0 -60 4 -60 10 0 6 -33 10 -80 10 -47 0 -80 4 -80 10 0 6 -50 10 -130 10 -80 0 -130 4 -130 10 0 6 -18 10 -40 10 -22 0 -40 -4 -40 -10 0 -6 -67 -10 -180 -10 -113 0 -180 -4 -180 -10 0 -6 -30 -10 -70 -10 -40 0 -70 -4 -70 -10 0 -6 -27 -10 -60 -10 -33 0 -60 -4 -60 -10 0 -5 -22 -10 -50 -10 -27 0 -50 -4 -50 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -22 -20 -32 -20 -10 0 -18 -4 -18 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -21 -20 -30 -20 -9 0 -22 -9 -30 -20 -8 -11 -21 -20 -30 -20 -9 0 -22 -9 -30 -20 -8 -11 -21 -20 -28 -20 -8 0 -27 -13 -42 -30 -15 -16 -33 -30 -40 -30 -6 0 -29 -18 -50 -40 -21 -22 -44 -40 -50 -40 -6 0 -42 -31 -80 -70 -38 -38 -74 -70 -80 -70 -15 0 -40 -25 -40 -40 0 -17 -26 -40 -44 -40 -9 0 -16 -7 -16 -15 0 -9 -36 -51 -80 -95 -44 -44 -80 -84 -80 -90 0 -7 -18 -29 -40 -50 -22 -21 -40 -44 -40 -50 0 -7 -13 -25 -30 -40 -16 -15 -30 -34 -30 -42 0 -7 -9 -20 -20 -28 -11 -8 -20 -21 -20 -30 0 -9 -9 -22 -20 -30 -11 -8 -20 -21 -20 -30 0 -9 -9 -22 -20 -30 -11 -8 -20 -21 -20 -30 0 -9 -9 -22 -20 -30 -11 -8 -20 -22 -20 -32 0 -10 -4 -18 -10 -18 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -8 -10 -18 0 -10 -9 -24 -20 -32 -12 -8 -20 -26 -20 -42 0 -15 -4 -28 -10 -28 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -6 0 -10 -27 -10 -60 0 -33 -4 -60 -10 -60 -6 0 -10 -33 -10 -80 0 -47 -4 -80 -10 -80 -6 0 -10 -117 -10 -330 0 -213 4 -330 10 -330 6 0 10 -33 10 -80 0 -47 4 -80 10 -80 6 0 10 -27 10 -60 0 -33 4 -60 10 -60 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -22 10 -50 0 -27 5 -50 10 -50 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -13 10 -28 0 -16 8 -34 20 -42 11 -8 20 -22 20 -32 0 -10 5 -18 10 -18 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -8 10 -18 0 -10 9 -24 20 -32 11 -8 20 -22 20 -32 0 -10 5 -18 10 -18 6 0 10 -8 10 -18 0 -10 9 -24 20 -32 11 -8 20 -21 20 -30 0 -9 9 -22 20 -30 11 -8 20 -21 20 -30 0 -9 9 -22 20 -30 11 -8 20 -21 20 -28 0 -7 18 -31 40 -52 22 -21 40 -45 40 -52 0 -7 9 -20 20 -28 11 -8 20 -24 20 -35 0 -14 -218 -238 -681 -700 -405 -404 -696 -702 -717 -734 -19 -30 -48 -90 -65 -135 -29 -76 -31 -90 -31 -221 -1 -128 1 -147 26 -213 73 -200 222 -349 420 -420 64 -23 89 -26 208 -26 157 -1 247 23 355 93 39 25 295 275 720 700 362 364 663 661 668 661 4 0 43 36 87 80 58 58 86 80 105 80 14 0 25 -4 25 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -6 27 -10 60 -10 33 0 60 -4 60 -10 0 -6 33 -10 80 -10 47 0 80 -4 80 -10 0 -6 100 -10 280 -10 180 0 280 4 280 10 0 6 30 10 70 10 40 0 70 4 70 10 0 6 27 10 60 10 33 0 60 4 60 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 21 20 30 20 9 0 22 9 30 20 8 11 21 20 30 20 9 0 22 9 30 20 8 11 21 20 28 20 8 0 27 14 42 30 15 17 33 30 40 30 7 0 25 14 40 30 15 17 33 30 40 30 6 0 29 18 50 40 21 22 44 40 50 40 6 0 33 23 60 50 27 28 54 50 60 50 7 0 25 14 40 30 15 17 35 30 44 30 9 0 16 5 16 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 33 10 80 10 47 0 80 4 80 10 0 6 18 10 40 10 22 0 40 -4 40 -10 0 -6 33 -10 80 -10 47 0 80 -4 80 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 7 -10 16 -10 9 0 29 -13 44 -30 15 -16 33 -30 39 -30 15 0 121 -106 121 -120 0 -6 23 -33 50 -60 28 -27 50 -54 50 -59 0 -15 247 -261 261 -261 6 0 24 -13 39 -30 15 -16 33 -30 40 -30 7 0 25 -13 40 -30 15 -16 35 -30 44 -30 9 0 16 -4 16 -10 0 -5 8 -10 18 -10 10 0 24 -9 32 -20 8 -11 22 -20 32 -20 10 0 18 -4 18 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -6 37 -10 90 -10 53 0 90 -4 90 -10 0 -6 53 -10 140 -10 87 0 140 4 140 10 0 6 37 10 90 10 53 0 90 4 90 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 21 20 30 20 9 0 22 9 30 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 7 10 16 10 9 0 29 14 44 30 15 17 33 30 40 30 7 0 25 14 40 30 15 17 34 30 42 30 7 0 20 9 28 20 8 11 21 20 28 20 8 0 27 14 42 30 15 17 33 30 40 30 7 0 25 14 40 30 15 17 33 30 40 30 7 0 25 14 40 30 15 17 34 30 42 30 7 0 20 9 28 20 8 11 21 20 30 20 9 0 22 9 30 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 30 10 70 10 40 0 70 4 70 10 0 6 18 10 40 10 22 0 40 -4 40 -10 0 -6 30 -10 70 -10 40 0 70 -4 70 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 8 -10 18 -10 10 0 24 -9 32 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 22 -20 32 -20 10 0 18 -4 18 -10 0 -5 8 -10 18 -10 10 0 24 -9 32 -20 8 -11 22 -20 32 -20 10 0 18 -4 18 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -6 37 -10 90 -10 53 0 90 -4 90 -10 0 -6 43 -10 110 -10 67 0 110 -4 110 -10 0 -6 100 -10 280 -10 180 0 280 4 280 10 0 6 43 10 110 10 67 0 110 4 110 10 0 6 33 10 80 10 47 0 80 4 80 10 0 6 27 10 60 10 33 0 60 4 60 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 21 20 28 20 8 0 27 13 42 30 15 16 33 30 40 30 6 0 29 18 50 40 21 22 43 40 49 40 15 0 281 266 281 281 0 6 18 28 40 49 22 21 40 45 40 52 0 7 9 20 20 28 11 8 20 21 20 30 0 9 9 22 20 30 11 8 20 22 20 32 0 10 5 18 10 18 6 0 10 8 10 18 0 10 9 24 20 32 11 8 20 22 20 32 0 10 5 18 10 18 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 18 10 40 0 22 5 40 10 40 6 0 10 23 10 50 0 28 5 50 10 50 6 0 10 30 10 70 0 40 4 70 10 70 6 0 10 67 10 180 0 113 -4 180 -10 180 -6 0 -10 30 -10 70 0 40 -4 70 -10 70 -5 0 -10 23 -10 50 0 28 -4 50 -10 50 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 7 -10 16 0 9 -13 29 -30 44 -16 15 -30 33 -30 39 0 15 -226 241 -241 241 -6 0 -24 14 -39 30 -15 17 -35 30 -44 30 -9 0 -16 5 -16 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -21 20 -30 20 -9 0 -22 9 -30 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -20 20 -27 20 -19 0 -143 126 -143 145 0 8 -4 15 -10 15 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -6 0 -10 37 -10 90 0 53 4 90 10 90 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 7 10 15 0 19 104 125 123 125 7 0 19 9 27 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 37 10 90 10 53 0 90 4 90 10 0 6 37 10 90 10 53 0 90 -4 90 -10 0 -6 40 -10 100 -10 60 0 100 -4 100 -10 0 -6 27 -10 60 -10 33 0 60 -4 60 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -6 57 -10 150 -10 93 0 150 4 150 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 7 10 15 10 19 0 185 164 185 183 0 7 9 19 20 27 11 8 20 22 20 32 0 10 5 18 10 18 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 30 10 70 0 40 4 70 10 70 6 0 10 23 10 50 0 28 -4 50 -10 50 -6 0 -10 33 -10 80 0 47 -4 80 -10 80 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 7 -10 15 0 19 -184 205 -203 205 -7 0 -19 9 -27 20 -8 11 -21 20 -30 20 -9 0 -22 9 -30 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -30 10 -70 10 -40 0 -70 4 -70 10 0 6 -33 10 -80 10 -47 0 -80 4 -80 10 0 6 -50 10 -130 10 -80 0 -130 4 -130 10 0 6 -57 10 -150 10 -93 0 -150 -4 -150 -10 0 -6 -50 -10 -130 -10 -80 0 -130 -4 -130 -10 0 -6 -30 -10 -70 -10 -40 0 -70 -4 -70 -10 0 -6 -30 -10 -70 -10 -40 0 -70 -4 -70 -10 0 -5 -22 -10 -50 -10 -27 0 -50 -4 -50 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -22 -20 -32 -20 -10 0 -18 -4 -18 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -21 -20 -30 -20 -9 0 -22 -9 -30 -20 -8 -11 -21 -20 -28 -20 -7 0 -31 -18 -52 -40 -21 -22 -43 -40 -49 -40 -15 0 -261 -247 -261 -261 0 -6 -13 -24 -30 -39 -16 -15 -30 -34 -30 -42 0 -7 -9 -20 -20 -28 -11 -8 -20 -21 -20 -30 0 -9 -9 -22 -20 -30 -11 -8 -20 -22 -20 -32 0 -10 -4 -18 -10 -18 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -6 0 -10 -43 -10 -110 0 -67 -4 -110 -10 -110 -6 0 -10 -40 -10 -100 0 -60 4 -100 10 -100 6 0 10 -37 10 -90 0 -53 4 -90 10 -90 6 0 10 -22 10 -50 0 -27 5 -50 10 -50 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -8 10 -18 0 -10 9 -24 20 -32 11 -8 20 -21 20 -30 0 -9 9 -22 20 -30 11 -8 20 -21 20 -28 0 -7 18 -31 40 -52 22 -21 40 -43 40 -49 0 -15 146 -161 160 -161 6 0 33 -22 60 -50 27 -27 55 -50 62 -50 8 0 20 -9 28 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 22 -20 32 -20 10 0 18 -4 18 -10 0 -5 8 -10 18 -10 10 0 24 -9 32 -20 8 -11 22 -20 32 -20 10 0 18 -4 18 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 7 -10 16 -10 9 0 29 -13 44 -30 15 -16 33 -30 39 -30 16 0 81 -66 81 -82 0 -8 9 -20 20 -28 11 -8 20 -22 20 -32 0 -10 5 -18 10 -18 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -53 10 -140 0 -87 -4 -140 -10 -140 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -8 -10 -18 0 -10 -9 -24 -20 -32 -11 -8 -20 -20 -20 -27 0 -17 -106 -123 -123 -123 -7 0 -19 -9 -27 -20 -8 -11 -21 -20 -30 -20 -9 0 -22 -9 -30 -20 -8 -12 -26 -20 -42 -20 -15 0 -28 -4 -28 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -6 -27 -10 -60 -10 -33 0 -60 -4 -60 -10 0 -6 -50 -10 -130 -10 -80 0 -130 -4 -130 -10 0 -6 -37 -10 -90 -10 -53 0 -90 4 -90 10 0 6 -53 10 -140 10 -87 0 -140 4 -140 10 0 6 -33 10 -80 10 -47 0 -80 4 -80 10 0 6 -27 10 -60 10 -33 0 -60 4 -60 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -21 20 -30 20 -9 0 -22 9 -30 20 -8 11 -21 20 -30 20 -9 0 -22 9 -30 20 -8 11 -21 20 -28 20 -7 0 -31 18 -52 40 -21 22 -44 40 -50 40 -6 0 -33 23 -60 50 -27 28 -54 50 -60 50 -14 0 -100 86 -100 101 0 6 -18 28 -40 49 -22 21 -40 44 -40 50 0 7 -13 25 -30 40 -16 15 -30 34 -30 42 0 7 -9 20 -20 28 -11 8 -20 21 -20 30 0 9 -9 22 -20 30 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 18 -10 40 0 22 -4 40 -10 40 -5 0 -10 18 -10 40 0 22 -4 40 -10 40 -7 0 -10 853 -10 2540 0 1687 -3 2540 -10 2540 -6 0 -10 30 -10 70 0 40 -4 70 -10 70 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 20 -20 27 0 17 -166 183 -183 183 -7 0 -19 9 -27 20 -8 11 -22 20 -32 20 -10 0 -18 5 -18 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -57 10 -150 10 -93 0 -150 -4 -150 -10z m-6260 -4160 c0 -6 27 -10 60 -10 33 0 60 -4 60 -10 0 -5 18 -10 40 -10 22 0 40 -4 40 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 8 -10 18 -10 10 0 24 -9 32 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 21 -20 30 -20 9 0 22 -9 30 -20 8 -11 20 -20 27 -20 16 0 203 -185 203 -201 0 -6 14 -24 30 -39 17 -15 30 -34 30 -42 0 -7 9 -20 20 -28 11 -8 20 -21 20 -30 0 -9 9 -22 20 -30 11 -8 20 -22 20 -32 0 -10 5 -18 10 -18 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -13 10 -30 0 -16 5 -30 10 -30 6 0 10 -22 10 -50 0 -27 5 -50 10 -50 6 0 10 -30 10 -70 0 -40 4 -70 10 -70 6 0 10 -63 10 -170 0 -107 -4 -170 -10 -170 -6 0 -10 -33 -10 -80 0 -47 -4 -80 -10 -80 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -8 -10 -18 0 -10 -9 -24 -20 -32 -11 -8 -20 -22 -20 -32 0 -10 -4 -18 -10 -18 -5 0 -10 -7 -10 -16 0 -9 -13 -29 -30 -44 -16 -15 -30 -33 -30 -40 0 -7 -13 -25 -30 -40 -16 -15 -30 -33 -30 -39 0 -15 -146 -161 -160 -161 -6 0 -33 -22 -60 -50 -27 -27 -56 -50 -64 -50 -9 0 -16 -4 -16 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -22 -20 -32 -20 -10 0 -18 -4 -18 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -6 -33 -10 -80 -10 -47 0 -80 -4 -80 -10 0 -6 -37 -10 -90 -10 -53 0 -90 4 -90 10 0 6 -27 10 -60 10 -33 0 -60 4 -60 10 0 6 -22 10 -50 10 -27 0 -50 5 -50 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -8 10 -18 10 -10 0 -24 9 -32 20 -8 11 -21 20 -28 20 -8 0 -27 14 -42 30 -15 17 -33 30 -39 30 -16 0 -241 227 -241 243 0 7 -9 19 -20 27 -11 8 -20 21 -20 28 0 8 -13 27 -30 42 -16 15 -30 35 -30 44 0 9 -4 16 -10 16 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 9 -10 20 0 11 -4 20 -10 20 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 23 -10 50 0 28 -4 50 -10 50 -6 0 -10 33 -10 80 0 47 -4 80 -10 80 -6 0 -10 67 -10 180 0 113 4 180 10 180 6 0 10 30 10 70 0 40 4 70 10 70 6 0 10 23 10 50 0 28 5 50 10 50 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 9 10 20 0 11 5 20 10 20 6 0 10 13 10 28 0 16 8 34 20 42 11 8 20 22 20 32 0 10 5 18 10 18 6 0 10 8 10 18 0 10 9 24 20 32 11 8 20 21 20 30 0 9 9 22 20 30 11 8 20 20 20 27 0 16 265 283 281 283 6 0 24 14 39 30 15 17 35 30 44 30 9 0 16 5 16 10 0 6 8 10 18 10 10 0 24 9 32 20 8 11 22 20 32 20 10 0 18 5 18 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 14 10 30 10 17 0 30 5 30 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 70 10 190 10 120 0 190 -4 190 -10z","M8040 9820 c0 -5 -18 -10 -40 -10 -22 0 -40 -4 -40 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -13 -10 -30 -10 -16 0 -30 -4 -30 -10 0 -5 -9 -10 -20 -10 -11 0 -20 -4 -20 -10 0 -5 -8 -10 -18 -10 -10 0 -24 -9 -32 -20 -8 -11 -21 -20 -30 -20 -9 0 -22 -9 -30 -20 -8 -11 -20 -20 -27 -20 -7 0 -51 -38 -98 -85 -47 -47 -85 -91 -85 -98 0 -7 -9 -19 -20 -27 -11 -8 -20 -21 -20 -30 0 -9 -9 -22 -20 -30 -11 -8 -20 -22 -20 -32 0 -10 -4 -18 -10 -18 -5 0 -10 -13 -10 -30 0 -16 -4 -30 -10 -30 -5 0 -10 -9 -10 -20 0 -11 -4 -20 -10 -20 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -5 0 -10 -18 -10 -40 0 -22 -4 -40 -10 -40 -6 0 -10 -60 -10 -160 0 -100 4 -160 10 -160 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -18 10 -40 0 -22 5 -40 10 -40 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -9 10 -20 0 -11 5 -20 10 -20 6 0 10 -8 10 -18 0 -10 9 -24 20 -32 11 -8 20 -21 20 -28 0 -7 18 -31 40 -52 22 -21 40 -43 40 -50 0 -14 66 -80 81 -80 6 0 24 -13 39 -30 15 -16 35 -30 44 -30 9 0 16 -4 16 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 9 -10 20 -10 11 0 20 -4 20 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 14 -10 30 -10 17 0 30 -4 30 -10 0 -5 23 -10 50 -10 28 0 50 -4 50 -10 0 -6 50 -10 130 -10 80 0 130 4 130 10 0 6 23 10 50 10 28 0 50 5 50 10 0 6 18 10 40 10 22 0 40 5 40 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 9 10 20 10 11 0 20 5 20 10 0 6 7 10 15 10 18 0 225 204 225 223 0 7 9 19 20 27 11 8 20 21 20 30 0 9 9 22 20 30 11 8 20 22 20 32 0 10 5 18 10 18 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 14 10 30 0 17 5 30 10 30 6 0 10 27 10 60 0 33 4 60 10 60 6 0 10 43 10 110 0 67 -4 110 -10 110 -5 0 -10 23 -10 50 0 28 -4 50 -10 50 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 14 -10 30 0 17 -4 30 -10 30 -5 0 -10 8 -10 18 0 10 -9 24 -20 32 -11 8 -20 22 -20 32 0 10 -4 18 -10 18 -5 0 -10 7 -10 16 0 9 -13 29 -30 44 -16 15 -30 33 -30 39 0 15 -106 121 -121 121 -6 0 -24 14 -39 30 -15 17 -35 30 -44 30 -9 0 -16 5 -16 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -9 10 -20 10 -11 0 -20 5 -20 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -13 10 -30 10 -16 0 -30 5 -30 10 0 6 -18 10 -40 10 -22 0 -40 5 -40 10 0 6 -67 10 -180 10 -113 0 -180 -4 -180 -10z"]};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FIELDS = ["Microscopy","Citizen Science","Neuroscience","Open Hardware","Machine Learning","Biodiversity","Lab Sustainability","Public Health","Particle Physics","Science Policy","Data Stewardship","Entrepreneurship"];
+const state = { field:null, running:!REDUCED, joined:false };
+const meets = () => {            // five worlds the visitor's node "meets", one per chapter
+  const rest = FIELDS.filter(f => f !== state.field), start = state.field ? FIELDS.indexOf(state.field) : 3;
+  return [0,1,2,3,4].map(k => rest[(start + k*5) % rest.length]);
+};
+const listeners = []; const onState = fn => listeners.push(fn); const emit = () => listeners.forEach(f => f());
+
+/* =========================================================
+   MODULE 1 — Wordmark made of nodes
+   ========================================================= */
+(() => {
+  const cvs = $("#word"), ctx = cvs.getContext("2d"), host = $("#top");
+  let seatT = 0, clock = 0, W, H, dpr, pts = [], hole = {x:0,y:0,r:20}, inner = [], user = null, mouse = {x:-9999,y:-9999}, visible = true, raf = null;
+  function build(){
+    dpr = Math.min(devicePixelRatio||1, 2); W = host.clientWidth; H = host.clientHeight;
+    cvs.width = W*dpr; cvs.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d");
+    // the new OILS wordmark, drawn from its vector outline
+    const lw = Math.min(W*(W < 700 ? .7 : .62), (H*.44)*LOGO.w/LOGO.h), lh = lw*LOGO.h/LOGO.w, fs = lh/1.05;
+    const lx = (W - lw)/2, ly = Math.max(W < 700 ? 110 : 100, H*(W < 700 ? .24 : .32) - lh*.5);
+    o.save(); o.translate(lx, ly); o.scale(lw/LOGO.w, lh/LOGO.h); o.translate(0, LOGO.h); o.scale(.1, -.1);
+    o.fillStyle = "#fff"; LOGO.paths.forEach(d => o.fill(new Path2D(d))); o.restore();
+    hole = {x: lx + LOGO.hole[0]*lw, y: ly + LOGO.hole[1]*lh, r: LOGO.hole[2]*lw};
+    const step = W < 700 ? 6 : Math.max(8, Math.round(fs/38)), d = o.getImageData(0,0,W,H).data, old = pts; pts = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (d[(y*W+x)*4+3] > 128){
+      const p = old[pts.length] || {x: Math.random()*W, y: Math.random()*H, vx:0, vy:0};
+      p.tx = x; p.ty = y; p.e = p.e || 0; p.k = Math.random(); p.ang = Math.random()*6.283; p.spin = (Math.random() - .5)*.03; p.reach = 18 + Math.random()*46; p.star = Math.random() < .12; p.s = Math.random() < .08 ? 2.4 : 1.5; p.c = Math.random() < .06 ? "#A1B790" : Math.random() < .25 ? "#FFFFFF" : "#97C0E8";
+      if (REDUCED){ p.x = x; p.y = y; } pts.push(p);
+    }
+    // anchor points on the inner edge of the "o": the empty seat waiting for the visitor
+    const r = hole.r; inner = [0,1,2,3,4,5].map(k => { const a = k/6*6.283 - 1.2; return {x: hole.x + Math.cos(a)*r*.98, y: hole.y + Math.sin(a)*r*.98}; });
+    if (user){ user.tx = hole.x; user.ty = hole.y; if (REDUCED){ user.x = user.tx; user.y = user.ty; } }
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    if (state.running) clock++;
+    const T = clock, R = Math.max(120, Math.min(210, W*.13)), lit = [];
+    for (const p of pts){
+      // how strongly the cursor "wakes" this dot: a wobbly, irregular field, never a perfect circle
+      const dx = p.tx - mouse.x, dy = p.ty - mouse.y, d = Math.hypot(dx, dy), ang = Math.atan2(dy, dx);
+      const edge = R * (.72 + .22*Math.sin(ang*3 + T*.021) + .14*Math.sin(ang*5 - T*.017 + p.k*2));
+      const f = d < edge ? Math.pow(1 - d/edge, .7) : 0;
+      if (state.running){ p.e = Math.max(p.e*.988, f); }   // excitement fades slowly → constellations linger along the cursor's path
+      const e = p.e;
+      if (state.running){
+        // excited dots drift outward and orbit their own point, so the figure keeps changing
+        const star = p.k < .34, orbit = p.ang + T*p.spin, reach = p.reach*e*(star ? 1.9 : .35);
+        const gx = p.tx + Math.cos(orbit)*reach + (dx/(d||1))*e*(star ? 34 : 6), gy = p.ty + Math.sin(orbit)*reach*.8 + (dy/(d||1))*e*(star ? 34 : 6) - e*(star ? 12 : 2);
+        p.vx += (gx - p.x)*.045; p.vy += (gy - p.y)*.045; p.vx *= .84; p.vy *= .84; p.x += p.vx; p.y += p.vy;
+      }
+      if (e > .08 && p.k < .34 && lit.length < 170) lit.push(p);
+    }
+    // constellation lines: each awake dot links to its two nearest awake neighbours (rebuilt every frame)
+    ctx.lineWidth = 1;
+    for (let i = 0; i < lit.length; i++){
+      const a = lit[i]; let n1 = null, n2 = null, d1 = 1e9, d2 = 1e9;
+      for (let j = 0; j < lit.length; j++){ if (i === j) continue; const b = lit[j], dd = (a.x-b.x)**2 + (a.y-b.y)**2;
+        if (dd < d1){ d2 = d1; n2 = n1; d1 = dd; n1 = b; } else if (dd < d2){ d2 = dd; n2 = b; } }
+      [[n1,d1],[n2,d2]].forEach(([b,dd]) => { if (!b || b.k < a.k) return; const dist = Math.sqrt(dd); if (dist > 120) return;
+        const al = Math.min(1, Math.min(a.e, b.e)*1.5) * (1 - dist/120) * (.6 + .4*Math.sin(T*.05 + a.k*30));
+        const hue = (a.k + b.k)*.5;
+        ctx.strokeStyle = hue < .55 ? `rgba(151,192,232,${al})` : hue < .85 ? `rgba(255,255,255,${al*.9})` : `rgba(161,183,144,${al})`;
+        ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); });
+    }
+    // dots: resting ones stay calm, awake ones shimmer through the OILS palette and twinkle
+    for (const p of pts){
+      const e = p.e, tw = .5 + .5*Math.sin(T*(.06 + p.k*.05) + p.k*40);
+      let c = p.c;
+      const isStar = p.k < .34 && e > .08;
+      if (isStar){ const ph = (Math.sin(T*.03 + p.k*40) + 1)/2; c = ph < .4 ? "#97C0E8" : ph < .75 ? "#FFFFFF" : ph < .9 ? "#DCEBFA" : "#A1B790"; }
+      const s = p.s * (isStar ? 1 + e*(.5 + tw*.7) : 1);
+      ctx.fillStyle = c; ctx.globalAlpha = isStar ? .1 + .16*tw*e : .16*(1 - e*.6); ctx.beginPath(); ctx.arc(p.x,p.y,s*(isStar ? 3.4 : 2.6),0,6.283); ctx.fill();
+      ctx.globalAlpha = isStar ? .75 + .25*tw : 1 - e*.55; ctx.beginPath(); ctx.arc(p.x,p.y,s,0,6.283); ctx.fill();
+      if (isStar && e > .4 && p.star){ const L = s*(3 + 4*tw)*e; ctx.globalAlpha = .8*tw*e; ctx.strokeStyle = "#fff"; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.moveTo(p.x-L,p.y); ctx.lineTo(p.x+L,p.y); ctx.moveTo(p.x,p.y-L); ctx.lineTo(p.x,p.y+L); ctx.stroke(); ctx.lineWidth = 1; }
+    }
+    ctx.globalAlpha = 1;
+    // inside the "o": a soft, breathing glow — an empty seat until the visitor picks a world
+    if (state.running) seatT++;
+    const br = 1 + Math.sin(seatT*.035)*.08, gr = ctx.createRadialGradient(hole.x, hole.y, 0, hole.x, hole.y, hole.r*.9*br);
+    gr.addColorStop(0, user ? "rgba(255,255,255,.28)" : "rgba(151,192,232,.32)"); gr.addColorStop(1, "rgba(151,192,232,0)");
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(hole.x, hole.y, hole.r*.9*br, 0, 6.283); ctx.fill();
+    if (!user){ ctx.strokeStyle = "rgba(220,235,250,.55)"; ctx.lineWidth = 1.2; ctx.setLineDash([2,6]); ctx.lineDashOffset = -seatT*.3;
+      ctx.beginPath(); ctx.arc(hole.x, hole.y, hole.r*.42*br, 0, 6.283); ctx.stroke(); ctx.setLineDash([]); }
+    if (user){
+      if (state.running){ user.vx += (user.tx-user.x)*.03; user.vy += (user.ty-user.y)*.03; user.vx *= .82; user.vy *= .82; user.x += user.vx; user.y += user.vy; }
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.setLineDash([3,4]); ctx.beginPath(); inner.forEach(n => { ctx.moveTo(user.x,user.y); ctx.lineTo(n.x,n.y); }); ctx.stroke(); ctx.setLineDash([]);
+      const rr = Math.max(5, hole.r*.14);
+      ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.beginPath(); ctx.arc(user.x,user.y,rr*2.2,0,6.283); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(user.x,user.y,rr,0,6.283); ctx.fill();
+    }
+    raf = (state.running && visible) ? requestAnimationFrame(frame) : null;
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  host.addEventListener("pointermove", e => { const r = cvs.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  host.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  // touch: a finger sweeping over the wordmark wakes the constellations too (scrolling still works)
+  const touchAt = e => { const t = e.touches[0]; if (!t) return; const r = cvs.getBoundingClientRect(); mouse.x = t.clientX - r.left; mouse.y = t.clientY - r.top; kick(); };
+  host.addEventListener("touchstart", touchAt, {passive:true}); host.addEventListener("touchmove", touchAt, {passive:true});
+  host.addEventListener("touchend", () => { setTimeout(() => { mouse.x = mouse.y = -9999; }, 500); }, {passive:true});
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(host);
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); kick(); }, 150); });
+  onState(kick);
+  // field picker → the visitor becomes a node
+  const wrap = $("#fields");
+  FIELDS.forEach(f => { const b = document.createElement("button"); b.type = "button"; b.className = "field"; b.textContent = f; b.setAttribute("aria-pressed","false");
+    b.onclick = () => {
+      state.field = f; $$(".field").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      const br = b.getBoundingClientRect(), cr = cvs.getBoundingClientRect();
+      if (!user) user = {x: br.left + br.width/2 - cr.left, y: br.top - cr.top, vx:0, vy:0};
+      user.tx = hole.x; user.ty = hole.y; if (REDUCED){ user.x = user.tx; user.y = user.ty; }
+      $("#cue").innerHTML = `<b>You are a node now · ${f}.</b> Scroll to see who you meet ↓`;
+      emit();
+    }; wrap.appendChild(b); });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { build(); kick(); });
+  build(); kick();
+})();
+
+/* =========================================================
+   MODULE 2 — Growth rings (chapter 5 layer)
+   ========================================================= */
+const Rings = (() => {
+  const cvs = $("#rings"), ctx = cvs.getContext("2d"), tip = $("#ring-tip");
+  const YEARS = [
+    {y:"2023", n:8,  t:"[Events of the year — to be supplied]"},
+    {y:"2024", n:12, t:"[Events of the year — to be supplied]"},
+    {y:"2025", n:17, t:"[Events of the year — to be supplied]"},
+    {y:"2026", n:24, t:"OpSciHack 2026: Less Waste, More Discovery · OILS26 Conference"}
+  ];
+  let W, H, dpr, R, nodes = [], links = [], hover = -1, tick = 0, raf = null, visible = false, interactive = false;
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  function build(){
+    dpr = Math.min(devicePixelRatio||1, 2); W = cvs.clientWidth; H = cvs.clientHeight; cvs.width = W*dpr; cvs.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    R = Math.min(W, H) * .4; seed = 7; nodes = []; links = [];
+    YEARS.forEach((yr, k) => { for (let i = 0; i < yr.n; i++){
+      const a = (i + rnd()*.6)/yr.n * 6.283 + k*.7, n = {k, a, ph: rnd()*6.283, c: rnd() < .22 ? "#A1B790" : rnd() < .3 ? "#FFFFFF" : "#97C0E8", s: 2.5 + rnd()*2.5};
+      nodes.push(n);
+      const prev = nodes.filter(m => m.k === k-1);
+      if (!prev.length) links.push([n, null]);
+      else { prev.sort((p,q) => Math.abs(Math.sin((p.a-a)/2)) - Math.abs(Math.sin((q.a-a)/2))); links.push([n, prev[0]]); if (rnd() < .4) links.push([n, prev[1]]); }
+    }});
+    nodes[nodes.length-5].feat = true;      // the project the visitor just followed
+  }
+  const rad = k => R * (.26 + k*.2);
+  const pos = n => { const r = rad(n.k) + Math.sin(tick*.012 + n.ph)*3; return [W/2 + Math.cos(n.a)*r, H/2 + Math.sin(n.a)*r]; };
+  function draw(){
+    if (state.running) tick++;
+    ctx.clearRect(0,0,W,H);
+    YEARS.forEach((yr, k) => { ctx.beginPath(); ctx.arc(W/2, H/2, rad(k), 0, 6.283); ctx.strokeStyle = k === hover ? "rgba(255,255,255,.9)" : "rgba(151,192,232,.28)"; ctx.lineWidth = k === hover ? 2 : 1; ctx.stroke();
+      ctx.fillStyle = k === hover ? "#fff" : "rgba(151,192,232,.7)"; ctx.font = '400 13px "Oswald",sans-serif'; ctx.textAlign = "center"; ctx.fillText(yr.y, W/2, H/2 - rad(k) - 7); });
+    // the ring being drawn
+    const rn = rad(YEARS.length); ctx.setLineDash([3,8]); ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(W/2,H/2,rn,0,6.283); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth = 1;
+    links.forEach(([a,b]) => { const [x1,y1] = pos(a), [x2,y2] = b ? pos(b) : [W/2,H/2]; const on = hover > -1 && (a.k === hover || (b && b.k === hover));
+      ctx.strokeStyle = on ? "rgba(255,255,255,.7)" : "rgba(151,192,232,.22)"; ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); });
+    nodes.forEach(n => { const [x,y] = pos(n), s = n.s * (n.k === hover ? 1.6 : 1) * (n.feat ? 1.8 : 1);
+      ctx.fillStyle = n.c; ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(x,y,s*2.8,0,6.283); ctx.fill(); ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x,y,s,0,6.283); ctx.fill();
+      if (n.feat){ ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(x,y,s+6,0,6.283); ctx.stroke(); ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.font = '400 13px "Oswald",sans-serif'; ctx.fillText("THE PROJECT YOU FOLLOWED", x+s+12, y+4); } });
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(W/2,H/2,9,0,6.283); ctx.fill(); ctx.font = '500 15px "Oswald",sans-serif'; ctx.textAlign = "center"; ctx.fillText("OILS", W/2, H/2 + 28);
+    // the visitor's node, waiting on the next ring
+    const ua = -.75, ux = W/2 + Math.cos(ua)*rn, uy = H/2 + Math.sin(ua)*rn, pr = 7 + (state.joined ? 0 : Math.sin(tick*.08)*2.5);
+    ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.beginPath(); ctx.arc(ux,uy,pr*2.2,0,6.283); ctx.fill(); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(ux,uy,7,0,6.283); ctx.fill();
+    ctx.textAlign = "left"; ctx.font = '400 14px "Oswald",sans-serif'; ctx.fillText(state.joined ? "YOU" : "YOU?" + (state.field ? " · " + state.field.toUpperCase() : ""), ux+14, uy+5);
+    raf = (visible && state.running) ? requestAnimationFrame(draw) : null;
+  }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(draw); };
+  const ringAt = e => {
+    if (!interactive) return; const r = cvs.getBoundingClientRect(), x = (e.clientX - r.left)*W/r.width - W/2, y = (e.clientY - r.top)*H/r.height - H/2, d = Math.hypot(x,y);
+    let h = -1; YEARS.forEach((_, k) => { if (Math.abs(d - rad(k)) < R*.09) h = k; });
+    if (h !== hover){ hover = h; tip.style.opacity = h > -1 ? 1 : 0; if (h > -1) tip.innerHTML = `<b>${YEARS[h].y}</b>${YEARS[h].t}`; if (!state.running) draw(); }
+  };
+  cvs.addEventListener("pointermove", ringAt); cvs.addEventListener("pointerdown", ringAt);
+  cvs.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; hover = -1; tip.style.opacity = 0; if (!state.running) draw(); });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(); }, 150); });
+  onState(() => { kick(); if (!state.running && visible) draw(); });
+  build();
+  return { show(v){ if (v !== visible){ visible = v; if (v){ if (!W) build(); kick(); if (!state.running) draw(); } } }, setInteractive(v){ interactive = v; cvs.style.pointerEvents = v ? "auto" : "none"; if (!v){ hover = -1; tip.style.opacity = 0; } } };
+})();
+
+/* =========================================================
+   MODULE 3 — The story: scroll = zoom
+   ========================================================= */
+(() => {
+  const N = 5, story = $("#story"), stage = $("#stage"), mask = $("#lensmask");
+  const layers = []; $$(".layer").forEach(l => layers[+l.dataset.i] = l);
+  const caps = []; $$(".caption").forEach(c => caps[+c.dataset.i] = c);
+  // hidden layer: what the lens reveals in each chapter  [x%, y%, label]
+  const ANN = [
+    [[22,34,"Universities"],[41,52,"Hospitals"],[58,38,"Start-ups"],[70,60,"Citizen labs"],[82,36,"Industry"],[34,72,"Museums"]],
+    [[16,66,"Neuroscientist"],[30,48,"Data engineer"],[44,60,"Hardware maker"],[60,42,"Policy researcher"],[74,56,"Two strangers"],[86,70,"Founder"]],
+    [[24,46,"A physicist"],[47,56,"The first sketch"],[72,64,"A biologist"],[46,22,"Borrowed circuit board"],[18,20,"Pipette from the lab next door"]],
+    [[16,72,"DOI pending"],[30,50,"Version 0.1"],[45,24,"Licence: CC BY"],[80,40,"Open hardware"],[62,78,"Repository"]]
+  ];
+  const anns = ANN.map(list => { const d = document.createElement("div"); d.className = "ann";
+    d.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${list.map(p => p[0]+","+p[1]).join(" ")}" fill="none" stroke="#97C0E8" stroke-width=".25" stroke-dasharray=".8 .8" vector-effect="non-scaling-stroke" style="stroke-width:1.2px"/></svg>` +
+      list.map(p => `<i style="left:${p[0]}%;top:${p[1]}%"></i><span style="left:${p[0]}%;top:${p[1]}%">${p[2]}</span>`).join("");
+    mask.appendChild(d); return d; });
+  const ORIG = ['62% 32%','75% 60%','47% 56%','30% 50%']; ORIG.forEach((o,k) => { layers[k].style.transformOrigin = o; anns[k].style.transformOrigin = o; });
+  // chapter dots
+  const dots = $("#dots"), names = ["The city","The room","The table","The idea","The record"];
+  names.forEach((n, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Chapter ${i+1}: ${n}`);
+    b.onclick = () => { const total = story.offsetHeight - innerHeight; scrollTo({top: story.offsetTop + total*((i + .3)/N), behavior: REDUCED ? "auto" : "smooth"}); }; dots.appendChild(b); });
+  // HUD constellation
+  const hud = $("#hud-svg"), P = [[38,26],[162,22],[178,82],[100,98],[22,80]];
+  function hudDraw(count){
+    const m = meets();
+    hud.innerHTML = P.map((p,k) => k < count ? `<line x1="100" y1="52" x2="${p[0]}" y2="${p[1]}" stroke="#97C0E8" stroke-opacity=".8"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#97C0E8"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="none" stroke="#4D6E9E"/>`).join("") +
+      `<circle cx="100" cy="52" r="13" fill="rgba(255,255,255,.2)"/><circle cx="100" cy="52" r="7" fill="#fff"/>`;
+    $("#hud-me").textContent = state.field || "Curious visitor";
+    $("#hud-met").innerHTML = count ? `<b>+ ${m[count-1]}</b><br>${count} connection${count > 1 ? "s" : ""} you did not have this morning` : "No connections yet. Keep scrolling.";
+  }
+  const ease = t => t*t*(3-2*t), clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+  let lastCount = -1, lastI = -1;
+  function update(){
+    const r = story.getBoundingClientRect(), total = r.height - innerHeight, p = clamp(-r.top/total), x = p*N, i = Math.min(N-1, Math.floor(x)), t = clamp(x - i);
+    for (let k = 0; k < 4; k++){
+      let op = 1, sc = 1;
+      if (k < i) op = 0; else if (k === i){ sc = REDUCED ? 1 : 1 + ease(t)*1.9; op = 1 - clamp((t - .68)/.3); }
+      layers[k].style.opacity = op; layers[k].style.transform = `scale(${sc})`; layers[k].style.visibility = op <= 0 ? "hidden" : "visible";
+      anns[k].style.opacity = k === i ? op : 0; anns[k].classList.toggle('active', k === i && op > .25); anns[k].style.transform = `scale(${sc})`;
+    }
+    const inRings = i === 4 || (i === 3 && t > .68);
+    Rings.show(inRings);
+    layers[4].style.transform = `scale(${REDUCED ? 1 : i === 4 ? 2.1 - ease(clamp(t/.8))*1.1 : 2.1})`;
+    $("#record").style.opacity = i === 4 ? clamp(t/.08) * (1 - clamp((t - .3)/.18)) : 0;
+    Rings.setInteractive(i === 4 && t > .7);
+    caps.forEach((c, k) => { let o = 0;
+      if (k === i) o = k === 4 ? clamp((t - .5)/.12) : clamp(t/.1) * (1 - clamp((t - .6)/.12));
+      c.style.opacity = o; c.style.transform = `translateY(${(1-o)*14}px)`; });
+    stage.classList.toggle("no-lens", i === 4);
+    $("#lens-hint").style.opacity = i < 4 ? 1 : 0; $("#ai-note").style.opacity = i < 4 && !(i === 3 && t > .8) ? 1 : 0;
+    if (i !== lastI){ lastI = i; [...dots.children].forEach((b,k) => b.setAttribute("aria-current", String(k === i))); }
+    const count = Math.min(5, Math.floor(x + .55)); if (count !== lastCount){ lastCount = count; hudDraw(count); }
+  }
+  let queued = false; const req = () => { if (!queued){ queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  addEventListener("scroll", req, {passive:true}); addEventListener("resize", req);
+  const threads = $("#threads");
+  function weave(x, y){
+    const el = document.querySelector(".ann.active"); if (!el || x < -500){ threads.innerHTML = ""; return; }
+    const sr = stage.getBoundingClientRect();
+    const ts = [...el.querySelectorAll("i")].map(n => { const r = n.getBoundingClientRect(); return [r.left + 4 - sr.left, r.top + 4 - sr.top]; })
+      .map(t => [t[0], t[1], Math.hypot(t[0]-x, t[1]-y)]).filter(t => t[2] < 420).sort((a,b) => a[2]-b[2]).slice(0,4);
+    threads.innerHTML = ts.map(t => { const mx = (x+t[0])/2 + (t[1]-y)*.18, my = (y+t[1])/2 - (t[0]-x)*.18, a = Math.min(1,(420-t[2])/220).toFixed(2);
+      return `<path d="M${x},${y} Q${mx},${my} ${t[0]},${t[1]}" style="opacity:${a}"/>`; }).join("");
+  }
+  stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; stage.style.setProperty("--mx", x + "px"); stage.style.setProperty("--my", y + "px"); weave(x, y); });
+  const TOUCH = matchMedia("(hover: none)").matches, rest = () => { stage.style.setProperty("--mx", TOUCH ? "50%" : "-999px"); stage.style.setProperty("--my", TOUCH ? "40%" : "-999px"); weave(TOUCH ? stage.clientWidth*.5 : -999, stage.clientHeight*.4); };
+  addEventListener("scroll", () => { if (TOUCH) weave(stage.clientWidth*.5, stage.clientHeight*.4); else threads.innerHTML = ""; }, {passive:true});
+  stage.addEventListener("pointerleave", rest); stage.addEventListener("pointerup", () => { if (TOUCH) rest(); }); stage.addEventListener("pointercancel", rest); rest();
+  onState(() => { hudDraw(Math.max(0,lastCount)); });
+  update();
+})();
+
+/* =========================================================
+   MODULE 4 — Finale, pause, footer
+   ========================================================= */
+(() => {
+  const sel = $("#j-field"); sel.add(new Option("Choose…","")); FIELDS.forEach(f => sel.add(new Option(f, f))); sel.add(new Option("Something else","other"));
+  onState(() => { if (state.field) sel.value = state.field; });
+  sel.addEventListener("change", () => { if (FIELDS.includes(sel.value)){ state.field = sel.value; $$(".field").forEach(x => x.setAttribute("aria-pressed", String(x.textContent === sel.value))); emit(); } });
+  $("#join-form").addEventListener("submit", e => { e.preventDefault(); const name = $("#j-name").value.trim(), mail = $("#j-mail").value.trim(), msg = $("#join-msg");
+    if (!name){ msg.textContent = "Please tell us your name."; $("#j-name").focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ msg.textContent = "Please enter a valid email address."; $("#j-mail").focus(); return; }
+    state.joined = true; $("#ringmark").classList.add("joined"); $("#you-label").textContent = name.split(" ")[0].toUpperCase(); $("#you-link").setAttribute("stroke-dasharray","none"); $("#you-link").setAttribute("stroke-opacity","1");
+    msg.textContent = `Thanks, ${name.split(" ")[0]} — your node is on the next ring. (Prototype only: nothing was sent.)`; emit(); });
+  const pb = $("#pause"); pb.onclick = () => { state.running = !state.running; pb.textContent = state.running ? "❚❚" : "▶"; pb.setAttribute("aria-pressed", String(!state.running)); pb.setAttribute("aria-label", state.running ? "Pause motion" : "Play motion"); emit(); };
+  if (REDUCED){ pb.textContent = "▶"; pb.setAttribute("aria-pressed","true"); pb.setAttribute("aria-label","Play motion"); }
+  $("#year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
